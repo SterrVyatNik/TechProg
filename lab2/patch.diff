@@ -1,0 +1,26 @@
+--- a/lab2/app.py
++++ b/lab2/app.py
+@@ -27,18 +27,18 @@
+         db.executemany("INSERT INTO observations VALUES (?, ?, ?)", OBSERVATIONS)
+         db.execute("PRAGMA query_only = ON")
+ 
+-        # Уязвимость 1: поисковая строка попадает прямо в SQL.
++        # Значение для LIKE передаётся отдельно от SQL.
+         query = (
+             "SELECT station, note FROM observations "
+-            f"WHERE station LIKE '%{term}%' AND published = 1 ORDER BY station"
++            "WHERE station LIKE ? AND published = 1 ORDER BY station"
+         )
+-        return db.execute(query).fetchall()
++        return db.execute(query, (f"%{term}%",)).fetchall()
+ 
+ 
+ def read_guide(filename):
+     path = (GUIDES_DIR / filename).resolve()
+-    # Уязвимость 2: разрешена вся папка данных, включая служебные файлы.
+-    if not path.is_relative_to(DATA_DIR):
++    # После resolve() путь должен остаться внутри папки памяток.
++    if not path.is_relative_to(GUIDES_DIR):
+         raise PermissionError
+     return path.read_text(encoding="utf-8")
+ 

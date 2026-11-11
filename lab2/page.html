@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Архив полевой станции</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px 16px; background: #f2f5fa; color: #17263a;
+           font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 680px; margin: auto; padding: clamp(16px, 5vw, 32px);
+           background: #fff; border: 1px solid #d9e2ee; border-radius: 12px; }
+    h1 { margin: 0 0 20px; line-height: 1.2; color: #173a73; }
+    h2 { font-size: 1.15rem; margin: 24px 0 8px; }
+    label { display: block; margin-bottom: 6px; }
+    .search { display: flex; flex-wrap: wrap; gap: 8px; }
+    input, button { font: inherit; padding: 8px 12px; border-radius: 6px; }
+    input { flex: 1 1 160px; width: 100%; min-width: 0; border: 1px solid #73859c; }
+    button { border: 1px solid #214b8d; background: #214b8d; color: white; cursor: pointer; }
+    ul { margin: 0; padding-left: 22px; }
+    li + li { margin-top: 6px; }
+    a { color: #174a8b; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Архив полевой станции</h1>
+    <form action="/" method="get">
+      <label for="station">Поиск по названию станции</label>
+      <div class="search">
+        <input id="station" name="q" value="$query" placeholder="Например, North">
+        <button type="submit">Найти</button>
+      </div>
+    </form>
+    <h2>Наблюдения</h2>
+    <ul>$items</ul>
+    <h2>Памятка</h2>
+    <a href="/guide?file=field-kit.txt">Открыть памятку наблюдателя</a>
+  </main>
+</body>
+</html>
