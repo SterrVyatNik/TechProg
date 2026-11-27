@@ -1,4 +1,4 @@
-<img width="460" height="65" alt="image" src="https://github.com/user-attachments/assets/2c5cab4f-d1d4-49f1-8092-ca68bad7771f" /># Лабораторная работа № 2
+# Лабораторная работа № 2
 
 **Архив полевой станции**
 
@@ -59,3 +59,4 @@ python lab2/exploit.py --expect patched
 <img width="896" height="584" alt="image" src="https://github.com/user-attachments/assets/6ed5d355-870d-4ae7-800c-502ec92aeb9d" />
 По ссылке: http://127.0.0.1:8000/guide?file=../guides-private/calibration.txt
 http://127.0.0.1:8000/guide?file=../guides-private/calibration.txt
+<img width="460" height="65" alt="image" src="https://github.com/user-attachments/assets/2c5cab4f-d1d4-49f1-8092-ca68bad7771f" />
